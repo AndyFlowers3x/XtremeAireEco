@@ -1,0 +1,112 @@
+{% comment %}
+  XpressAire Cart Main Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section">
+  <div class="container">
+    <h1 class="section__title" style="text-align:left;margin-bottom:32px;">Tu Carrito</h1>
+
+    {%- if cart.items.size == 0 -%}
+      <div class="fade-in" style="text-align:center;padding:60px 20px;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-border)" stroke-width="1.5" style="margin:0 auto 20px;">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <h2 style="font-size:22px;margin-bottom:8px;">Tu carrito está vacío</h2>
+        <p style="color:var(--color-text-light);margin-bottom:24px;">Agrega productos para comenzar tu compra.</p>
+        <a href="/collections/all" class="btn btn-primary">Explorar productos</a>
+      </div>
+    {%- else -%}
+      <form action="/cart" method="post" class="fade-in">
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:40px;">
+          {% comment %} Cart Items {% endcomment %}
+          <div>
+            {%- for item in cart.items -%}
+              <div style="display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--color-border);">
+                <div style="width:100px;height:100px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0;background:var(--color-surface);">
+                  {%- if item.image -%}
+                    <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="100" height="100" style="width:100%;height:100%;object-fit:cover;">
+                  {%- endif -%}
+                </div>
+                <div style="flex:1;">
+                  <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">
+                    <a href="{{ item.url }}" style="color:var(--color-text);">{{ item.product.title }}</a>
+                  </h3>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p style="font-size:13px;color:var(--color-text-light);margin-bottom:8px;">{{ item.variant.title }}</p>
+                  {%- endunless -%}
+                  <p style="font-size:18px;font-weight:700;color:var(--color-primary);margin-bottom:12px;">{{ item.final_line_price | money }}</p>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div data-qty-wrapper style="display:flex;align-items:center;border:1px solid var(--color-border);border-radius:6px;overflow:hidden;">
+                      <button type="button" data-qty-btn="minus" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;border:none;background:var(--color-surface);cursor:pointer;">−</button>
+                      <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:40px;height:32px;text-align:center;border:none;border-left:1px solid var(--color-border);border-right:1px solid var(--color-border);font-size:14px;font-weight:600;font-family:inherit;" aria-label="Cantidad">
+                      <button type="button" data-qty-btn="plus" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;border:none;background:var(--color-surface);cursor:pointer;">+</button>
+                    </div>
+                    <a href="/cart/change?id={{ item.key }}&quantity=0" style="font-size:13px;color:var(--color-accent);">Eliminar</a>
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+
+            <div style="margin-top:16px;">
+              <button type="submit" name="update" class="btn btn-secondary" style="padding:10px 20px;font-size:13px;">
+                Actualizar carrito
+              </button>
+            </div>
+          </div>
+
+          {% comment %} Cart Summary {% endcomment %}
+          <div style="background:var(--color-surface);border-radius:var(--radius-md);padding:32px;align-self:start;position:sticky;top:calc(var(--header-height) + 20px);">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:20px;">Resumen del pedido</h3>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:15px;">
+              <span>Subtotal</span>
+              <span style="font-weight:600;">{{ cart.total_price | money }}</span>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;color:var(--color-text-light);">
+              <span>Envío</span>
+              <span>Calculado al finalizar</span>
+            </div>
+
+            <div style="border-top:2px solid var(--color-border);padding-top:16px;margin-top:16px;display:flex;justify-content:space-between;margin-bottom:24px;">
+              <span style="font-size:18px;font-weight:700;">Total</span>
+              <span style="font-size:22px;font-weight:800;color:var(--color-primary);">{{ cart.total_price | money }}</span>
+            </div>
+
+            <a href="/checkout" class="btn btn-primary" style="width:100%;margin-bottom:12px;">
+              Finalizar compra
+            </a>
+
+            {% comment %} Express checkout buttons {% endcomment %}
+            <div style="text-align:center;margin-top:8px;">
+              <p style="font-size:12px;color:var(--color-text-light);margin-bottom:8px;">o paga con</p>
+              {{ content_for_additional_checkout_buttons }}
+            </div>
+
+            {% comment %} Trust badges {% endcomment %}
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--color-border);">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-light);margin-bottom:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Pago 100% seguro con encriptación SSL
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-light);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Aceptamos PayPal, Mercado Pago, VISA, MC
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Carrito Principal",
+  "tag": "section",
+  "class": "section-cart-main",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-main",
+      "settings": {
+        "show_vendor": true,
+        "show_share": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "También te puede",
+        "title_accent": "interesar",
+        "subtitle": "Productos relacionados que complementan tu compra.",
+        "products_count": 4,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["main", "featured_products"]
+}

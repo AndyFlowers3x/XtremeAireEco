@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {%- if page_title -%}{{ page_title }} – {{ shop.name }}{%- else -%}{{ settings.seo_site_title | default: shop.name }}{%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- else -%}
+    <meta name="description" content="{{ settings.seo_site_description | escape }}">
+  {%- endif -%}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  {% comment %} Preconnect for speed {% endcomment %}
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+  {% comment %} Font declarations {% endcomment %}
+  <style>
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+  </style>
+
+  {% comment %} Main stylesheet {% endcomment %}
+  {{ 'xpressaire.css' | asset_url | stylesheet_tag }}
+
+  {% comment %} Inline critical CSS variables {% endcomment %}
+  <style>
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-bg: {{ settings.color_background }};
+      --color-text: {{ settings.color_text }};
+      --color-text-light: {{ settings.color_text_light }};
+      --color-surface: {{ settings.color_surface }};
+      --color-border: {{ settings.color_border }};
+      --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+      --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    }
+  </style>
+
+  {{ content_for_header }}
+
+  {% render 'seo-structured-data' %}
+
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+
+<body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+  <a href="#main-content" class="sr-only">Saltar al contenido</a>
+
+  {% comment %} ===== TOP BAR ===== {% endcomment %}
+  {%- if settings.topbar_text != blank -%}
+    <div class="topbar" style="background-color: {{ settings.topbar_bg }}; color: {{ settings.topbar_text_color }};">
+      <div class="topbar__text">
+        <span>{{ settings.topbar_text }}</span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {% comment %} ===== HEADER ===== {% endcomment %}
+  <header class="site-header" role="banner">
+    <div class="header__inner">
+      <a href="/" class="header__logo" aria-label="{{ shop.name }}">
+        {%- if settings.logo != blank -%}
+          <img src="{{ settings.logo | image_url: width: 160 }}" alt="{{ shop.name }}" width="160" height="40" loading="eager">
+        {%- else -%}
+          Xpress<span>Aire</span>
+        {%- endif -%}
+      </a>
+
+      <nav class="header__nav" role="navigation" aria-label="Navegación principal">
+        {%- for link in linklists.main-menu.links -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+
+      <div class="header__actions">
+        {% comment %} Search toggle {% endcomment %}
+        <button class="header__icon-btn" data-search-toggle aria-label="Buscar">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        {% comment %} Account {% endcomment %}
+        <a href="/account" class="header__icon-btn" aria-label="Mi cuenta">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+
+        {% comment %} Cart {% endcomment %}
+        <button class="header__icon-btn" data-cart-toggle aria-label="Carrito">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="header__cart-count" style="display:{% if cart.item_count > 0 %}flex{% else %}none{% endif %}">{{ cart.item_count }}</span>
+        </button>
+
+        {% comment %} Mobile menu toggle {% endcomment %}
+        <button class="header__menu-toggle" aria-label="Menú">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% comment %} ===== PREDICTIVE SEARCH OVERLAY ===== {% endcomment %}
+  <div class="predictive-search" style="display:none; position:fixed; top:var(--header-height); left:0; right:0; z-index:999; padding:20px; background:#fff; box-shadow:var(--shadow-lg);" id="search-overlay">
+    <div class="container">
+      <div class="predictive-search" style="position:relative;">
+        <span class="predictive-search__icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="search" class="predictive-search__input" placeholder="Buscar mini splits, termostatos, refacciones..." autocomplete="off" aria-label="Buscar productos">
+        <div class="predictive-search__results"></div>
+      </div>
+    </div>
+  </div>
+
+  {% comment %} ===== MOBILE NAV ===== {% endcomment %}
+  <div class="mobile-nav-overlay"></div>
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <div class="mobile-nav__header">
+      <span class="header__logo">Xpress<span>Aire</span></span>
+      <button class="mobile-nav__close header__icon-btn" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__links">
+      {%- for link in linklists.main-menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {%- endfor -%}
+      <li><a href="/account">Mi cuenta</a></li>
+    </ul>
+  </nav>
+
+  {% comment %} ===== MAIN CONTENT ===== {% endcomment %}
+  <main id="main-content" class="page-transition" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% comment %} ===== FOOTER ===== {% endcomment %}
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">Xpress<span>Aire</span></div>
+          <p class="footer__desc">Tu tienda de confianza para equipos de aire acondicionado, mini splits, aires centrales y refacciones HVAC. Calidad garantizada y envío rápido a todo México.</p>
+          <div class="footer__social">
+            {%- if settings.social_facebook != blank -%}
+              <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_instagram != blank -%}
+              <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            {%- endif -%}
+            {%- if settings.social_tiktok != blank -%}
+              <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Categorías</h4>
+          <ul class="footer__links">
+            {%- for link in linklists.footer.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Ayuda</h4>
+          <ul class="footer__links">
+            <li><a href="/pages/contacto">Contacto</a></li>
+            <li><a href="/pages/envios">Envíos</a></li>
+            <li><a href="/pages/devoluciones">Devoluciones</a></li>
+            <li><a href="/pages/garantia">Garantía</a></li>
+            <li><a href="/pages/preguntas-frecuentes">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="/policies/privacy-policy">Aviso de privacidad</a></li>
+            <li><a href="/policies/terms-of-service">Términos y condiciones</a></li>
+            <li><a href="/policies/refund-policy">Política de reembolso</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. Todos los derechos reservados.</p>
+        <div class="footer__payment-icons">
+          <span class="footer__payment-icon">VISA</span>
+          <span class="footer__payment-icon">MC</span>
+          <span class="footer__payment-icon">AMEX</span>
+          <span class="footer__payment-icon">PP</span>
+          <span class="footer__payment-icon">MP</span>
+          <span class="footer__payment-icon">OXXO</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {% comment %} ===== CART DRAWER ===== {% endcomment %}
+  <div class="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" aria-label="Carrito de compras">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Tu Carrito ({{ cart.item_count }})</h2>
+      <button class="cart-drawer__close" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__items">
+      {%- if cart.items.size == 0 -%}
+        <div class="cart-drawer__empty">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <p>Tu carrito está vacío</p>
+        </div>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <div class="cart-item" data-key="{{ item.key }}">
+            <div class="cart-item__image">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 144 }}" alt="{{ item.title | escape }}" width="72" height="72" loading="lazy">
+              {%- endif -%}
+            </div>
+            <div class="cart-item__details">
+              <div class="cart-item__title">{{ item.product.title }}</div>
+              <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+              <div class="cart-item__qty">
+                <button onclick="XpressAire.updateItem('{{ item.key }}', {{ item.quantity | minus: 1 }})" aria-label="Reducir cantidad">−</button>
+                <span>{{ item.quantity }}</span>
+                <button onclick="XpressAire.updateItem('{{ item.key }}', {{ item.quantity | plus: 1 }})" aria-label="Aumentar cantidad">+</button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span class="cart-drawer__total-label">Subtotal</span>
+        <span class="cart-drawer__total-price">{{ cart.total_price | money }}</span>
+      </div>
+      <a href="/checkout" class="btn btn-primary cart-drawer__checkout" style="{% if cart.items.size == 0 %}display:none{% endif %}">
+        Finalizar compra
+      </a>
+      <div class="cart-drawer__payment-icons" style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+        <span style="font-size:11px; color:var(--color-text-light);">🔒 Pago seguro con</span>
+        <span style="font-size:11px; font-weight:600;">PayPal</span>
+        <span style="font-size:11px; font-weight:600;">Mercado Pago</span>
+      </div>
+    </div>
+  </aside>
+
+  {% comment %} ===== WHATSAPP FLOATING BUTTON ===== {% endcomment %}
+  {%- if settings.whatsapp_enabled -%}
+    <div class="whatsapp-float">
+      <div class="whatsapp-float__pulse"></div>
+      <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ settings.whatsapp_message | url_encode }}"
+         target="_blank"
+         rel="noopener"
+         class="whatsapp-float__btn"
+         aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+  {%- endif -%}
+
+  {% comment %} Search toggle script {% endcomment %}
+  <script>
+    (function(){
+      var searchToggle = document.querySelector('[data-search-toggle]');
+      var searchOverlay = document.getElementById('search-overlay');
+      if (searchToggle && searchOverlay) {
+        searchToggle.addEventListener('click', function() {
+          var isOpen = searchOverlay.style.display !== 'none';
+          searchOverlay.style.display = isOpen ? 'none' : 'block';
+          if (!isOpen) {
+            searchOverlay.querySelector('input').focus();
+          }
+        });
+      }
+    })();
+  </script>
+
+  {% comment %} Main JS {% endcomment %}
+  <script src="{{ 'xpressaire.js' | asset_url }}" defer></script>
+</body>
+</html>

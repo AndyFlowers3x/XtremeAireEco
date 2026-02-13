@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "badge_text": "⚡ Ofertas de temporada",
+        "title": "Potencia y Confort",
+        "title_highlight": "Todo el Año",
+        "subtitle": "Compra equipos y refacciones diseñados para máximo rendimiento. Envío rápido a todo México.",
+        "button_primary_text": "Comprar ahora",
+        "button_secondary_text": "Ver promociones"
+      }
+    },
+    "categories": {
+      "type": "featured-categories",
+      "settings": {
+        "title": "Explora Nuestras",
+        "title_accent": "Categorías",
+        "subtitle": "Encuentra el equipo perfecto para cada necesidad de climatización."
+      },
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "Mini Splits",
+            "icon": "mini-split",
+            "count": "Ver productos"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "Aires Centrales",
+            "icon": "central",
+            "count": "Ver productos"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Termostatos",
+            "icon": "thermostat",
+            "count": "Ver productos"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "Refacciones",
+            "icon": "parts",
+            "count": "Ver productos"
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "title": "Filtros y Accesorios",
+            "icon": "filter",
+            "count": "Ver productos"
+          }
+        }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5"]
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Productos",
+        "title_accent": "Destacados",
+        "subtitle": "Los equipos más populares seleccionados por nuestros expertos.",
+        "products_count": 8,
+        "show_view_all": true
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "settings": {
+        "title": "¿Por qué elegir",
+        "title_accent": "XpressAire?",
+        "subtitle": "Calidad, confianza y servicio que respaldan cada compra."
+      },
+      "blocks": {
+        "ben_1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Equipos Certificados",
+            "text": "Todos nuestros equipos cuentan con certificaciones de calidad y eficiencia energética.",
+            "icon": "certified"
+          }
+        },
+        "ben_2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Ahorro Energético Real",
+            "text": "Equipos con tecnología inverter y altos índices SEER para reducir tu consumo eléctrico.",
+            "icon": "energy"
+          }
+        },
+        "ben_3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Entrega Rápida",
+            "text": "Envío express a todo México. Recibe tu equipo en la puerta de tu casa.",
+            "icon": "delivery"
+          }
+        },
+        "ben_4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Soporte Especializado",
+            "text": "Equipo de técnicos certificados disponibles para asesorarte antes y después de tu compra.",
+            "icon": "support"
+          }
+        }
+      },
+      "block_order": ["ben_1", "ben_2", "ben_3", "ben_4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "Lo que dicen",
+        "title_accent": "nuestros clientes",
+        "subtitle": "Reseñas verificadas de clientes satisfechos en todo México."
+      },
+      "blocks": {
+        "test_1": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Carlos M.",
+            "location": "Monterrey, NL",
+            "text": "Excelente servicio y el mini split llegó en perfectas condiciones. La instalación fue sencilla y el equipo funciona increíble. 100% recomendado.",
+            "rating": 5
+          }
+        },
+        "test_2": {
+          "type": "testimonial",
+          "settings": {
+            "name": "María G.",
+            "location": "Guadalajara, JAL",
+            "text": "Compré un termostato inteligente y las refacciones que necesitaba. Todo llegó rápido y bien empacado. El soporte por WhatsApp fue muy útil.",
+            "rating": 5
+          }
+        },
+        "test_3": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Roberto L.",
+            "location": "Hermosillo, SON",
+            "text": "Los mejores precios que encontré en mini splits inverter. El ahorro en mi recibo de luz ha sido notable. Definitivamente volveré a comprar.",
+            "rating": 5
+          }
+        },
+        "test_4": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Ana P.",
+            "location": "CDMX",
+            "text": "Necesitaba un aire central para mi negocio y el equipo de XpressAire me asesoró perfectamente. Instalación profesional y equipo de primera.",
+            "rating": 5
+          }
+        },
+        "test_5": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Jorge S.",
+            "location": "Mérida, YUC",
+            "text": "Como técnico HVAC, recomiendo XpressAire a todos mis clientes. Refacciones originales, buenos precios y entrega puntual.",
+            "rating": 5
+          }
+        },
+        "test_6": {
+          "type": "testimonial",
+          "settings": {
+            "name": "Laura D.",
+            "location": "Cancún, QR",
+            "text": "El filtro HEPA que compré mejoró muchísimo la calidad del aire en mi casa. Envío rápido y el precio fue muy competitivo.",
+            "rating": 4
+          }
+        }
+      },
+      "block_order": ["test_1", "test_2", "test_3", "test_4", "test_5", "test_6"]
+    },
+    "cta": {
+      "type": "cta-final",
+      "settings": {
+        "title": "Mejora tu confort hoy mismo",
+        "subtitle": "Descubre nuestra selección completa de equipos HVAC con envío rápido y garantía confiable.",
+        "button_text": "Explorar tienda"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "featured_products",
+    "benefits",
+    "testimonials",
+    "cta"
+  ]
+}

@@ -1,0 +1,206 @@
+{% comment %}
+  XpressAire Collection Main Section
+  Shopify Online Store 2.0
+  Includes: filters by price/brand/category, product grid
+{% endcomment %}
+
+<section class="collection-page">
+  <div class="container">
+    {% comment %} Collection Header {% endcomment %}
+    <div style="margin-bottom:32px;" class="fade-in">
+      <h1 class="section__title" style="text-align:left;margin-bottom:8px;">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p style="font-size:15px;color:var(--color-text-light);max-width:700px;">{{ collection.description }}</p>
+      {%- endif -%}
+      <p style="font-size:13px;color:var(--color-text-light);margin-top:8px;">{{ collection.products_count }} productos</p>
+    </div>
+
+    <div class="collection-page__grid">
+      {% comment %} ===== SIDEBAR FILTERS ===== {% endcomment %}
+      <aside class="collection-filters fade-in-left">
+        <form id="filter-form">
+          {% comment %} Price Filter {% endcomment %}
+          <div class="filter-group">
+            <h3 class="filter-group__title">Precio</h3>
+            <div class="price-range">
+              <div class="price-range__inputs">
+                <input type="number" class="price-range__input" placeholder="$ Min" name="filter.v.price.gte" min="0" aria-label="Precio mínimo">
+                <span style="color:var(--color-text-light);">—</span>
+                <input type="number" class="price-range__input" placeholder="$ Max" name="filter.v.price.lte" aria-label="Precio máximo">
+              </div>
+            </div>
+          </div>
+
+          {% comment %} Brand/Vendor Filter {% endcomment %}
+          {%- assign vendors = collection.products | map: 'vendor' | uniq | sort -%}
+          {%- if vendors.size > 1 -%}
+            <div class="filter-group">
+              <h3 class="filter-group__title">Marca</h3>
+              {%- for vendor in vendors -%}
+                <label class="filter-group__option">
+                  <input type="checkbox" name="filter.p.vendor" value="{{ vendor }}">
+                  {{ vendor }}
+                </label>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {% comment %} Product Type Filter {% endcomment %}
+          {%- assign types = collection.products | map: 'type' | uniq | sort -%}
+          {%- if types.size > 1 -%}
+            <div class="filter-group">
+              <h3 class="filter-group__title">Categoría</h3>
+              {%- for type in types -%}
+                {%- if type != blank -%}
+                  <label class="filter-group__option">
+                    <input type="checkbox" name="filter.p.product_type" value="{{ type }}">
+                    {{ type }}
+                  </label>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {% comment %} Availability Filter {% endcomment %}
+          <div class="filter-group">
+            <h3 class="filter-group__title">Disponibilidad</h3>
+            <label class="filter-group__option">
+              <input type="checkbox" name="filter.v.availability" value="1">
+              En stock
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;padding:10px;">
+            Aplicar filtros
+          </button>
+        </form>
+      </aside>
+
+      {% comment %} ===== PRODUCTS GRID ===== {% endcomment %}
+      <div>
+        {% comment %} Sort selector {% endcomment %}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+          <div style="font-size:14px;color:var(--color-text-light);">
+            Mostrando {{ collection.products.size }} productos
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="sort-select" style="font-size:14px;font-weight:500;">Ordenar por:</label>
+            <select id="sort-select" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;background:#fff;" onchange="window.location.href=this.value">
+              <option value="{{ collection.url }}?sort_by=manual" {% if collection.sort_by == 'manual' %}selected{% endif %}>Destacados</option>
+              <option value="{{ collection.url }}?sort_by=best-selling" {% if collection.sort_by == 'best-selling' %}selected{% endif %}>Más vendidos</option>
+              <option value="{{ collection.url }}?sort_by=price-ascending" {% if collection.sort_by == 'price-ascending' %}selected{% endif %}>Precio: menor a mayor</option>
+              <option value="{{ collection.url }}?sort_by=price-descending" {% if collection.sort_by == 'price-descending' %}selected{% endif %}>Precio: mayor a menor</option>
+              <option value="{{ collection.url }}?sort_by=title-ascending" {% if collection.sort_by == 'title-ascending' %}selected{% endif %}>A - Z</option>
+              <option value="{{ collection.url }}?sort_by=created-descending" {% if collection.sort_by == 'created-descending' %}selected{% endif %}>Más recientes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid">
+          {%- paginate collection.products by 12 -%}
+            {%- for product in collection.products -%}
+              <div class="product-card fade-in">
+                {% comment %} Badge {% endcomment %}
+                {%- if product.tags contains 'mas-vendido' -%}
+                  <span class="product-card__badge badge--bestseller">Más Vendido</span>
+                {%- elsif product.tags contains 'ahorro-energetico' -%}
+                  <span class="product-card__badge badge--energy">Ahorro Energético</span>
+                {%- elsif product.tags contains 'nuevo' -%}
+                  <span class="product-card__badge badge--new">Nuevo</span>
+                {%- elsif product.tags contains 'recomendado' -%}
+                  <span class="product-card__badge badge--recommended">Recomendado</span>
+                {%- endif -%}
+
+                <div class="product-card__image">
+                  <a href="{{ product.url }}">
+                    {%- if product.featured_image != blank -%}
+                      <img src="{{ product.featured_image | image_url: width: 400 }}"
+                           alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                           width="400" height="400" loading="lazy">
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
+                  </a>
+                  <form action="/cart/add" method="post" class="product-card__quick-add">
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-add-cart" style="background:transparent;box-shadow:none;padding:0;font-size:14px;">
+                      + Agregar al carrito
+                    </button>
+                  </form>
+                </div>
+
+                <div class="product-card__info">
+                  {%- if product.vendor != blank -%}
+                    <p class="product-card__vendor">{{ product.vendor }}</p>
+                  {%- endif -%}
+                  <h3 class="product-card__title">
+                    <a href="{{ product.url }}">{{ product.title }}</a>
+                  </h3>
+                  <div class="product-card__price">
+                    <span class="product-card__price-current">{{ product.price | money }}</span>
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                  <div class="product-card__specs">
+                    {%- if product.metafields.custom.btu != blank -%}
+                      <span class="product-card__spec">{{ product.metafields.custom.btu }} BTU</span>
+                    {%- endif -%}
+                    {%- if product.metafields.custom.seer != blank -%}
+                      <span class="product-card__spec">SEER {{ product.metafields.custom.seer }}</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endfor -%}
+
+            {% comment %} Pagination {% endcomment %}
+            {%- if paginate.pages > 1 -%}
+              <div style="grid-column:1/-1;display:flex;justify-content:center;gap:8px;margin-top:32px;">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" class="btn btn-secondary" style="padding:10px 16px;">← Anterior</a>
+                {%- endif -%}
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--color-border);border-radius:8px;font-size:14px;font-weight:600;transition:all 0.2s;">{{ part.title }}</a>
+                  {%- else -%}
+                    <span style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--color-primary);color:#fff;border-radius:8px;font-size:14px;font-weight:600;">{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" class="btn btn-secondary" style="padding:10px 16px;">Siguiente →</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endpaginate -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colección Principal",
+  "tag": "section",
+  "class": "section-collection-main",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Productos por página",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Mostrar filtros",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

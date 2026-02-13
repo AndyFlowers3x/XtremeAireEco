@@ -1,0 +1,22 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_primary": "#0056B3",
+      "color_accent": "#E63946",
+      "color_background": "#FFFFFF",
+      "color_text": "#1A1A2E",
+      "color_text_light": "#6B7280",
+      "color_surface": "#F8F9FA",
+      "color_border": "#E5E7EB",
+      "topbar_text": "Envío rápido • Pago seguro • Garantía confiable",
+      "topbar_bg": "#0056B3",
+      "topbar_text_color": "#FFFFFF",
+      "whatsapp_enabled": true,
+      "whatsapp_number": "521234567890",
+      "whatsapp_message": "Hola, quiero información sobre un equipo de aire acondicionado.",
+      "seo_site_title": "XpressAire - Equipos y Refacciones HVAC",
+      "seo_site_description": "Tienda en línea de equipos de aire acondicionado, mini splits, aires centrales, termostatos y refacciones HVAC."
+    }
+  }
+}

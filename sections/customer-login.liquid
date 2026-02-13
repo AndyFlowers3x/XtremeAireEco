@@ -1,0 +1,50 @@
+{% comment %}
+  XpressAire Customer Login Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:480px;">
+    <div class="fade-in" style="background:#fff;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);border:1px solid var(--color-border);">
+      <h1 style="font-size:24px;text-align:center;margin-bottom:24px;">Iniciar sesión</h1>
+
+      {%- form 'customer_login' -%}
+        {%- if form.errors -%}
+          <div style="background:rgba(230,57,70,0.1);color:var(--color-accent);padding:12px 16px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:14px;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div style="margin-bottom:16px;">
+          <label for="customer-email" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Correo electrónico</label>
+          <input type="email" id="customer-email" name="customer[email]" autocomplete="email" required
+                 style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;transition:border-color 0.2s;"
+                 onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <label for="customer-password" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Contraseña</label>
+          <input type="password" id="customer-password" name="customer[password]" autocomplete="current-password" required
+                 style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;transition:border-color 0.2s;"
+                 onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:16px;">Iniciar sesión</button>
+
+        <div style="text-align:center;font-size:14px;">
+          <a href="/account/register" style="color:var(--color-primary);font-weight:600;">Crear cuenta</a>
+          <span style="margin:0 8px;color:var(--color-text-light);">·</span>
+          <a href="#recover" style="color:var(--color-text-light);">¿Olvidaste tu contraseña?</a>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio de Sesión",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

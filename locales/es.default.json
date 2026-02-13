@@ -1,0 +1,141 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Saltar al contenido",
+      "close": "Cerrar",
+      "menu": "Menú"
+    },
+    "meta": {
+      "tags": "Etiquetado \"{{ tags }}\"",
+      "page": "Página {{ page }}"
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "subtext": "La página que buscas no existe."
+    },
+    "password_page": {
+      "opening_soon": "Abriremos pronto",
+      "login_form_heading": "Ingresa usando tu contraseña",
+      "login_password_button": "Entrar con contraseña",
+      "close": "Cerrar",
+      "password_link": "Entrar con contraseña",
+      "powered_by_shopify_html": "Esta tienda será impulsada por {{ shopify }}"
+    },
+    "social": {
+      "share_on_facebook": "Compartir en Facebook",
+      "share_on_twitter": "Compartir en Twitter",
+      "share_on_pinterest": "Compartir en Pinterest"
+    },
+    "search": {
+      "placeholder": "Buscar productos...",
+      "no_results": "No se encontraron resultados para \"{{ terms }}\"",
+      "results_count": "{{ count }} resultados para \"{{ terms }}\""
+    }
+  },
+  "sections": {
+    "header": {
+      "cart": "Carrito",
+      "account": "Mi cuenta",
+      "search": "Buscar",
+      "menu": "Menú"
+    },
+    "cart": {
+      "title": "Tu Carrito",
+      "empty": "Tu carrito está vacío",
+      "continue_shopping": "Seguir comprando",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "remove": "Eliminar",
+      "quantity": "Cantidad",
+      "update": "Actualizar carrito",
+      "shipping_note": "Envío calculado al finalizar la compra"
+    },
+    "footer": {
+      "copyright": "Todos los derechos reservados"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Agregar al carrito",
+      "added": "Agregado",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "price": "Precio",
+      "compare_at": "Precio anterior",
+      "quantity": "Cantidad",
+      "description": "Descripción",
+      "specifications": "Especificaciones Técnicas",
+      "vendor": "Marca",
+      "sku": "SKU",
+      "share": "Compartir",
+      "view_product": "Ver producto"
+    }
+  },
+  "collections": {
+    "general": {
+      "title": "Categorías",
+      "no_matches": "No se encontraron productos con los filtros seleccionados.",
+      "items_count": "{{ count }} productos",
+      "sort_by": "Ordenar por",
+      "sort_options": {
+        "manual": "Destacados",
+        "best_selling": "Más vendidos",
+        "price_ascending": "Precio: menor a mayor",
+        "price_descending": "Precio: mayor a menor",
+        "title_ascending": "A - Z",
+        "title_descending": "Z - A",
+        "created_descending": "Más recientes"
+      }
+    },
+    "filters": {
+      "title": "Filtros",
+      "price": "Precio",
+      "brand": "Marca",
+      "category": "Categoría",
+      "availability": "Disponibilidad",
+      "in_stock": "En stock",
+      "apply": "Aplicar filtros",
+      "clear": "Limpiar filtros"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Leer más",
+      "comments": "Comentarios",
+      "back_to_blog": "Volver al blog"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mi cuenta",
+      "orders": "Historial de pedidos",
+      "addresses": "Direcciones",
+      "details": "Detalles de la cuenta"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "sign_in": "Iniciar sesión",
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "create_account": "Crear cuenta"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear cuenta"
+    },
+    "orders": {
+      "title": "Historial de pedidos",
+      "order_number": "Pedido",
+      "date": "Fecha",
+      "payment_status": "Estado de pago",
+      "fulfillment_status": "Estado de envío",
+      "total": "Total",
+      "none": "No has realizado ningún pedido."
+    }
+  }
+}

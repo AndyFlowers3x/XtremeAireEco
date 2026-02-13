@@ -1,0 +1,156 @@
+{% comment %}
+  XpressAire Featured Categories Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section section--gray" id="categories">
+  <div class="container">
+    <div class="section__header fade-in">
+      <h2 class="section__title">
+        {{ section.settings.title | default: 'Explora Nuestras' }}
+        <span class="section__title-accent">{{ section.settings.title_accent | default: 'Categorías' }}</span>
+      </h2>
+      <p class="section__subtitle">{{ section.settings.subtitle | default: 'Encuentra el equipo perfecto para cada necesidad de climatización.' }}</p>
+    </div>
+
+    <div class="categories-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.url | default: '#' }}" class="category-card fade-in stagger-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="category-card__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'mini-split' -%}
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="10" rx="2"/><path d="M6 16v4M10 16v2M14 16v2M18 16v4"/></svg>
+              {%- when 'central' -%}
+                <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+              {%- when 'thermostat' -%}
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              {%- when 'parts' -%}
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              {%- when 'filter' -%}
+                <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="10" rx="2"/><path d="M6 16v4M10 16v2M14 16v2M18 16v4"/></svg>
+            {%- endcase -%}
+          </div>
+          <h3 class="category-card__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.count != blank -%}
+            <p class="category-card__count">{{ block.settings.count }}</p>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Categorías Destacadas",
+  "tag": "section",
+  "class": "section-categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Explora Nuestras"
+    },
+    {
+      "type": "text",
+      "id": "title_accent",
+      "label": "Título destacado",
+      "default": "Categorías"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Encuentra el equipo perfecto para cada necesidad de climatización."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoría",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre de categoría",
+          "default": "Mini Splits"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono",
+          "options": [
+            { "value": "mini-split", "label": "Mini Split" },
+            { "value": "central", "label": "Aire Central" },
+            { "value": "thermostat", "label": "Termostato" },
+            { "value": "parts", "label": "Refacciones" },
+            { "value": "filter", "label": "Filtros" }
+          ],
+          "default": "mini-split"
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "Texto secundario",
+          "default": "Ver productos"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Enlace"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Categorías Destacadas",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Mini Splits",
+            "icon": "mini-split",
+            "count": "Ver productos"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Aires Centrales",
+            "icon": "central",
+            "count": "Ver productos"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Termostatos",
+            "icon": "thermostat",
+            "count": "Ver productos"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Refacciones",
+            "icon": "parts",
+            "count": "Ver productos"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Filtros y Accesorios",
+            "icon": "filter",
+            "count": "Ver productos"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

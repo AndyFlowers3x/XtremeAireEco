@@ -1,0 +1,189 @@
+{% comment %}
+  XpressAire Featured Products Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section" id="featured-products">
+  <div class="container">
+    <div class="section__header fade-in">
+      <h2 class="section__title">
+        {{ section.settings.title | default: 'Productos' }}
+        <span class="section__title-accent">{{ section.settings.title_accent | default: 'Destacados' }}</span>
+      </h2>
+      <p class="section__subtitle">{{ section.settings.subtitle | default: 'Los equipos más populares seleccionados por nuestros expertos.' }}</p>
+    </div>
+
+    <div class="products-grid">
+      {%- assign collection = collections[section.settings.collection] -%}
+      {%- assign products_to_show = section.settings.products_count | default: 8 -%}
+
+      {%- if collection != blank and collection.products.size > 0 -%}
+        {%- for product in collection.products limit: products_to_show -%}
+          <div class="product-card fade-in stagger-{{ forloop.index | modulo: 5 }}">
+            {% comment %} Badge logic based on tags {% endcomment %}
+            {%- if product.tags contains 'mas-vendido' -%}
+              <span class="product-card__badge badge--bestseller">Más Vendido</span>
+            {%- elsif product.tags contains 'ahorro-energetico' -%}
+              <span class="product-card__badge badge--energy">Ahorro Energético</span>
+            {%- elsif product.tags contains 'nuevo' -%}
+              <span class="product-card__badge badge--new">Nuevo</span>
+            {%- elsif product.tags contains 'recomendado' -%}
+              <span class="product-card__badge badge--recommended">Recomendado por Técnicos</span>
+            {%- endif -%}
+
+            <div class="product-card__image">
+              <a href="{{ product.url }}">
+                {%- if product.featured_image != blank -%}
+                  <img src="{{ product.featured_image | image_url: width: 400 }}"
+                       alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                       width="400" height="400" loading="lazy">
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </a>
+              <form action="/cart/add" method="post" class="product-card__quick-add">
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn-add-cart" style="background:transparent;box-shadow:none;padding:0;font-size:14px;">
+                  + Agregar al carrito
+                </button>
+              </form>
+            </div>
+
+            <div class="product-card__info">
+              {%- if product.vendor != blank -%}
+                <p class="product-card__vendor">{{ product.vendor }}</p>
+              {%- endif -%}
+
+              <h3 class="product-card__title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h3>
+
+              <div class="product-card__price">
+                <span class="product-card__price-current">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+
+              {% comment %} Show metafield specs if available {% endcomment %}
+              <div class="product-card__specs">
+                {%- if product.metafields.custom.btu != blank -%}
+                  <span class="product-card__spec">{{ product.metafields.custom.btu }} BTU</span>
+                {%- endif -%}
+                {%- if product.metafields.custom.seer != blank -%}
+                  <span class="product-card__spec">SEER {{ product.metafields.custom.seer }}</span>
+                {%- endif -%}
+                {%- if product.metafields.custom.voltaje != blank -%}
+                  <span class="product-card__spec">{{ product.metafields.custom.voltaje }}V</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {% comment %} Placeholder products when no collection is selected {% endcomment %}
+        {%- for i in (1..8) -%}
+          <div class="product-card fade-in stagger-{{ i | modulo: 5 }}">
+            {%- assign badge_index = i | modulo: 4 -%}
+            {%- if badge_index == 1 -%}
+              <span class="product-card__badge badge--bestseller">Más Vendido</span>
+            {%- elsif badge_index == 2 -%}
+              <span class="product-card__badge badge--energy">Ahorro Energético</span>
+            {%- elsif badge_index == 3 -%}
+              <span class="product-card__badge badge--new">Nuevo</span>
+            {%- elsif badge_index == 0 -%}
+              <span class="product-card__badge badge--recommended">Recomendado</span>
+            {%- endif -%}
+
+            <div class="product-card__image">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__vendor">Marca HVAC</p>
+              <h3 class="product-card__title">
+                <a href="#">Producto de ejemplo {{ i }}</a>
+              </h3>
+              <div class="product-card__price">
+                <span class="product-card__price-current">$12,999.00 MXN</span>
+                <span class="product-card__price-compare">$15,999.00 MXN</span>
+              </div>
+              <div class="product-card__specs">
+                <span class="product-card__spec">12,000 BTU</span>
+                <span class="product-card__spec">SEER 17</span>
+                <span class="product-card__spec">220V</span>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all -%}
+      <div class="text-center" style="margin-top:40px;">
+        <a href="{{ section.settings.view_all_url | default: '/collections/all' }}" class="btn btn-secondary">
+          Ver todos los productos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Productos Destacados",
+  "tag": "section",
+  "class": "section-featured-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Productos"
+    },
+    {
+      "type": "text",
+      "id": "title_accent",
+      "label": "Título destacado",
+      "default": "Destacados"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Los equipos más populares seleccionados por nuestros expertos."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección a mostrar"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Cantidad de productos",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Mostrar botón 'Ver todos'",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "URL de 'Ver todos'"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Productos Destacados"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,144 @@
+{% comment %}
+  XpressAire Benefits Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section section--gray" id="benefits">
+  <div class="container">
+    <div class="section__header fade-in">
+      <h2 class="section__title">
+        {{ section.settings.title | default: '¿Por qué elegir' }}
+        <span class="section__title-accent">{{ section.settings.title_accent | default: 'XpressAire?' }}</span>
+      </h2>
+      <p class="section__subtitle">{{ section.settings.subtitle | default: 'Calidad, confianza y servicio que respaldan cada compra.' }}</p>
+    </div>
+
+    <div class="benefits-grid">
+      {%- for block in section.blocks -%}
+        <div class="benefit-card fade-in stagger-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="benefit-card__icon">
+            {%- case block.settings.icon -%}
+              {%- when 'certified' -%}
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              {%- when 'energy' -%}
+                <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              {%- when 'delivery' -%}
+                <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              {%- when 'support' -%}
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              {%- when 'warranty' -%}
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {%- when 'payment' -%}
+                <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            {%- endcase -%}
+          </div>
+          <h3 class="benefit-card__title">{{ block.settings.title }}</h3>
+          <p class="benefit-card__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Beneficios",
+  "tag": "section",
+  "class": "section-benefits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Por qué elegir"
+    },
+    {
+      "type": "text",
+      "id": "title_accent",
+      "label": "Título destacado",
+      "default": "XpressAire?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Calidad, confianza y servicio que respaldan cada compra."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Equipos Certificados"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Descripción",
+          "default": "Todos nuestros equipos cuentan con certificaciones de calidad y eficiencia energética."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono",
+          "options": [
+            { "value": "certified", "label": "Certificado" },
+            { "value": "energy", "label": "Energía" },
+            { "value": "delivery", "label": "Entrega" },
+            { "value": "support", "label": "Soporte" },
+            { "value": "warranty", "label": "Garantía" },
+            { "value": "payment", "label": "Pago" }
+          ],
+          "default": "certified"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beneficios",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Equipos Certificados",
+            "text": "Todos nuestros equipos cuentan con certificaciones de calidad y eficiencia energética.",
+            "icon": "certified"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Ahorro Energético Real",
+            "text": "Equipos con tecnología inverter y altos índices SEER para reducir tu consumo eléctrico.",
+            "icon": "energy"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Entrega Rápida",
+            "text": "Envío express a todo México. Recibe tu equipo en la puerta de tu casa.",
+            "icon": "delivery"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Soporte Especializado",
+            "text": "Equipo de técnicos certificados disponibles para asesorarte antes y después de tu compra.",
+            "icon": "support"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

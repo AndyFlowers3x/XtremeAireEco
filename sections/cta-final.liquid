@@ -1,0 +1,57 @@
+{% comment %}
+  XpressAire CTA Final Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="cta-section" id="cta">
+  <div class="container fade-in">
+    <h2 class="cta-section__title">{{ section.settings.title | default: 'Mejora tu confort hoy mismo' }}</h2>
+    <p class="cta-section__text">{{ section.settings.subtitle | default: 'Descubre nuestra selección completa de equipos HVAC con envío rápido y garantía confiable.' }}</p>
+    <div style="position:relative;z-index:1;">
+      {%- if section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_url | default: '/collections/all' }}" class="btn btn-white">
+          {{ section.settings.button_text }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Llamado a la Acción",
+  "tag": "section",
+  "class": "section-cta",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Mejora tu confort hoy mismo"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Descubre nuestra selección completa de equipos HVAC con envío rápido y garantía confiable."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto del botón",
+      "default": "Explorar tienda"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "URL del botón"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Llamado a la Acción"
+    }
+  ]
+}
+{% endschema %}

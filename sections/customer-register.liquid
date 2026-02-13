@@ -1,0 +1,60 @@
+{% comment %}
+  XpressAire Customer Register Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:480px;">
+    <div class="fade-in" style="background:#fff;border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);border:1px solid var(--color-border);">
+      <h1 style="font-size:24px;text-align:center;margin-bottom:24px;">Crear cuenta</h1>
+
+      {%- form 'create_customer' -%}
+        {%- if form.errors -%}
+          <div style="background:rgba(230,57,70,0.1);color:var(--color-accent);padding:12px 16px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:14px;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div>
+            <label for="first-name" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Nombre</label>
+            <input type="text" id="first-name" name="customer[first_name]" autocomplete="given-name" required
+                   style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;">
+          </div>
+          <div>
+            <label for="last-name" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Apellido</label>
+            <input type="text" id="last-name" name="customer[last_name]" autocomplete="family-name" required
+                   style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;">
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label for="reg-email" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Correo electrónico</label>
+          <input type="email" id="reg-email" name="customer[email]" autocomplete="email" required
+                 style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;">
+        </div>
+
+        <div style="margin-bottom:24px;">
+          <label for="reg-password" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Contraseña</label>
+          <input type="password" id="reg-password" name="customer[password]" autocomplete="new-password" required
+                 style="width:100%;padding:12px 16px;border:2px solid var(--color-border);border-radius:var(--radius-sm);font-size:15px;font-family:inherit;">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:16px;">Crear cuenta</button>
+
+        <div style="text-align:center;font-size:14px;">
+          <span style="color:var(--color-text-light);">¿Ya tienes cuenta?</span>
+          <a href="/account/login" style="color:var(--color-primary);font-weight:600;margin-left:4px;">Iniciar sesión</a>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Registro de Cliente",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

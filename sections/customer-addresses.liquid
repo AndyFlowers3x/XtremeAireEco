@@ -1,0 +1,94 @@
+{% comment %}
+  XpressAire Customer Addresses Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <div class="fade-in">
+      <a href="/account" style="font-size:14px;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-bottom:24px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a mi cuenta
+      </a>
+
+      <h1 style="font-size:28px;margin-bottom:32px;">Mis Direcciones</h1>
+
+      {% comment %} Add New Address Form {% endcomment %}
+      <div style="margin-bottom:40px;">
+        <button onclick="document.getElementById('new-address-form').style.display=document.getElementById('new-address-form').style.display==='none'?'block':'none'" class="btn btn-primary" style="margin-bottom:16px;">
+          + Agregar nueva dirección
+        </button>
+
+        <div id="new-address-form" style="display:none;background:var(--color-surface);border-radius:var(--radius-md);padding:24px;">
+          {%- form 'customer_address', customer.new_address -%}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Nombre</label>
+                <input type="text" name="address[first_name]" autocomplete="given-name" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+              </div>
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Apellido</label>
+                <input type="text" name="address[last_name]" autocomplete="family-name" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Dirección</label>
+              <input type="text" name="address[address1]" autocomplete="address-line1" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Colonia / Apartamento</label>
+              <input type="text" name="address[address2]" autocomplete="address-line2" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Ciudad</label>
+                <input type="text" name="address[city]" autocomplete="address-level2" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+              </div>
+              <div>
+                <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Código Postal</label>
+                <input type="text" name="address[zip]" autocomplete="postal-code" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:4px;">Teléfono</label>
+              <input type="tel" name="address[phone]" autocomplete="tel" style="width:100%;padding:10px 14px;border:1px solid var(--color-border);border-radius:6px;font-size:14px;font-family:inherit;">
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+                <input type="checkbox" name="address[default]" value="1">
+                Establecer como dirección predeterminada
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding:10px 24px;">Guardar dirección</button>
+          {%- endform -%}
+        </div>
+      </div>
+
+      {% comment %} Existing Addresses {% endcomment %}
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
+        {%- for address in customer.addresses -%}
+          <div style="background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:20px;{% if address == customer.default_address %}border-color:var(--color-primary);{% endif %}">
+            {%- if address == customer.default_address -%}
+              <span style="display:inline-block;padding:2px 10px;background:rgba(0,86,179,0.1);color:var(--color-primary);border-radius:50px;font-size:11px;font-weight:700;margin-bottom:8px;">Predeterminada</span>
+            {%- endif -%}
+            <div style="font-size:14px;line-height:1.7;color:var(--color-text-light);">
+              {{ address | format_address }}
+            </div>
+            <div style="display:flex;gap:12px;margin-top:12px;">
+              <a href="/account/addresses/{{ address.id }}" style="font-size:13px;color:var(--color-primary);font-weight:600;">Editar</a>
+              <button onclick="if(confirm('¿Eliminar esta dirección?')){Shopify.postLink('/account/addresses/{{ address.id }}',{parameters:{_method:'delete'}})}" style="font-size:13px;color:var(--color-accent);font-weight:600;background:none;border:none;cursor:pointer;">Eliminar</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Direcciones del Cliente",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

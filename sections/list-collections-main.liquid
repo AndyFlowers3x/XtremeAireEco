@@ -1,0 +1,36 @@
+{% comment %}
+  XpressAire List Collections Section
+  Shopify Online Store 2.0
+{% endcomment %}
+
+<section class="section">
+  <div class="container">
+    <div class="section__header fade-in">
+      <h1 class="section__title">Todas las <span class="section__title-accent">Categorías</span></h1>
+    </div>
+
+    <div class="categories-grid" style="grid-template-columns:repeat(3,1fr);">
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'frontpage' -%}
+          <a href="{{ collection.url }}" class="category-card fade-in" style="padding:24px;">
+            {%- if collection.image != blank -%}
+              <div style="width:100%;aspect-ratio:16/9;border-radius:var(--radius-sm);overflow:hidden;margin-bottom:16px;">
+                <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" width="600" height="338" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+              </div>
+            {%- endif -%}
+            <h3 class="category-card__title">{{ collection.title }}</h3>
+            <p class="category-card__count">{{ collection.products_count }} productos</p>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de Colecciones",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
